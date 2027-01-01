@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#1b1326" />
+    <meta name="description" content="Walk, ride and play around a 3D Uptown Campus in your browser. An unofficial, independently created game, not affiliated with or endorsed by the University at Albany." />
+    <link rel="canonical" href="https://ualbanylife.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ualbanylife.com/" />
+    <meta property="og:title" content="Great Dane Life" />
+    <meta property="og:description" content="Your campus. Your memories. Your adventure. An unofficial 3D campus game, free in the browser." />
+    <meta property="og:image" content="https://ualbanylife.com/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The game's start screen: the Carillon and the main fountain under a blue sky" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2346285f'/%3E%3Cpath d='M14 5h4v18h-4z' fill='%23e0a92e'/%3E%3Cpath d='M6 25c4-3 6 2 10 0s6-3 10 0' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E" />
+    <title>Great Dane Life</title>
+    <script>
+      // Right after an update a browser may still hold the old page, whose scripts are gone: load the new one, once. A browser that cannot read the scripts at all gets a sentence instead of an empty page.
+      addEventListener('error', function (e) {
+        var gone = e.target && e.target.tagName === 'SCRIPT', old = /SyntaxError/.test(e.message || ''), last = Date.now();
+        var line = document.getElementById('first'), text = old ? 'Great Dane Life needs a newer browser. Please update this one, or use a current version of Chrome, Edge, Firefox or Safari.' : 'Great Dane Life could not load. Check your connection and reload the page in a minute.';
+        if ((!gone && !old) || (!line && document.readyState !== 'loading')) return; // Without the first line the game is running and speaks for itself.
+        if (gone) { try { last = +sessionStorage.getItem('gdl-reload') || 0; sessionStorage.setItem('gdl-reload', Date.now()); } catch (_) {} if (Date.now() - last > 60000) { location.reload(); return; } }
+        if (line) { line.id = 'sorry'; line.textContent = text; line.nextElementSibling.remove(); } else document.documentElement.textContent = text;
+      }, true);
+    </script>
+    <script type="module" crossorigin src="./assets/index-oYiZQDo9.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-Dl_DZoUm.js">
+    <link rel="modulepreload" crossorigin href="./assets/vendor-CAhc_FSf.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-rJIaCAGt.js">
+    <link rel="modulepreload" crossorigin href="./assets/physics-MvAxsVN8.js">
+    <link rel="stylesheet" crossorigin href="./assets/vendor-B2JxW6Ql.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-Dqvrx-Xk.css">
+  </head>
+  <body>
+    <!-- Seen until the scripts have arrived. It looks like the game's own loading screen, which takes its place. -->
+    <div id="root"><div class="loading"><h1><span>Great</span><span>Dane</span><span>Life</span></h1><noscript><style>#first,.track{display:none}</style><p>Great Dane Life needs JavaScript. Please turn it on and reload the page.</p></noscript><p id="first">Loading the campus. The first visit can take a minute on a slow connection.</p><div class="track wait" role="progressbar" aria-label="Loading"></div></div></div>
+  </body>
+</html>
